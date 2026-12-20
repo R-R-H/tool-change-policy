@@ -1,0 +1,48 @@
+PASS  line G1 X100 F100: got 1, expected 1
+PASS  inch G20 X5 F10: got 0.5, expected 0.5
+PASS  rapid G0 X500: got 1, expected 1
+PASS  full circle G2 I10: got 1.9999999999999958, expected 2
+PASS  quarter arc G3 R10: got 0.999999999999998, expected 1
+PASS  three-quarter arc G3 R-10: got 2.9999999999999933, expected 3
+PASS  CW quarter G2 I-10: got 0.9999999999999979, expected 1
+PASS  CW three-quarter G2 I-10: got 2.9999999999999933, expected 3
+PASS  helix G2 Z-10: got 1, expected 1
+PASS  incremental G91: got 2, expected 2
+PASS  feed per rev G95: got 1, expected 1
+PASS  inverse time G93: got 0.5, expected 0.5
+PASS  G81 three holes: got 0.30000000000000004, expected 0.3
+PASS  G85 feed in and out: got 0.2, expected 0.2
+PASS  G91 G81 L4 repeats: got 0.4, expected 0.4
+PASS  comments ignored: got 1, expected 1
+PASS  tool 1 called twice: got 2, expected 2
+PASS  tool 2: got 2, expected 2
+PASS  tool 1 call count: got 2, expected 2
+PASS  G18 half circle: got 0.9999999999999979, expected 1
+PASS  space in word: got 1.0000000000000138, expected 1
+PASS  G90.1 absolute IJ: got 0.9999999999999979, expected 1
+PASS  no-units warning: got true, expected true
+PASS  macro flagged: got true, expected true
+PASS  NASA life cast iron 0.75/0.25 q90: got 36.29966045192495, expected 36.2997
+PASS  NASA in range: got true, expected true
+PASS  NASA out of range flagged: got false, expected false
+PASS  NASA wear at life + margin = limit: got 0.29999999999999993, expected 0.3
+PASS  plan: two changes: got 2, expected 2
+PASS  plan: first change at job minute 4: got 4, expected 4
+PASS  plan: counter at first change: got 7, expected 7
+PASS  plan: second change at job minute 12: got 12, expected 12
+PASS  plan: counter at end: got 8, expected 8
+PASS  plan: life thrown away: got 5, expected 5
+PASS  plan: parts per edge: got 2, expected 2
+PASS  plan any point: first change at 6: got 6, expected 6
+PASS  plan any point: second change at 16: got 16, expected 16
+PASS  plan any point: wasted: got 1, expected 1
+PASS  plan any point: counter at end: got 4, expected 4
+PASS  plan: change before start: got true, expected true
+PASS  plan: impossible single cut: got true, expected true
+PASS  demo T1 minutes: got 7.4140435835351095, expected 7.414043583535109
+PASS  demo T2 minutes: got 1.4399999999999997, expected 1.44
+PASS  demo T3 minutes: got 3.314985197384626, expected 3.314985197384625
+PASS  demo T1 feed per rev: got 0.25, expected 0.25
+PASS  demo no warnings: got 0, expected 0
+
+46 of 46 hand-calculated checks pass

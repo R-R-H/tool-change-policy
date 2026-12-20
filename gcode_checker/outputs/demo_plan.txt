@@ -1,0 +1,6 @@
+true 1 36.2 change between parts p3 Lnull cnt 34.83 | between parts p7 Lnull cnt 29.66 end 29.66 waste 7.92 ppe 4
+true 2 60 ok  end 14.40 waste 0.00 ppe 41
+true 3 30 change between parts p2 Lnull cnt 28.31 end 29.83 waste 1.69 ppe 9
+false 1 36.2 change between parts p3 Lnull cnt 34.83 | retract p7 L23 cnt 35.22 end 24.10 waste 2.36 ppe 4
+false 2 60 ok  end 14.40 waste 0.00 ppe 41
+false 3 30 change between parts p2 Lnull cnt 28.31 end 29.83 waste 1.69 ppe 9

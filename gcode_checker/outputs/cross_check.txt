@@ -1,0 +1,22 @@
+PASS  camotics_bear.nc                   T   1  engine     2.4676  reference     2.4676 min  diff 0.00000%
+PASS  camotics_botomata_bottom.nc        T   1  engine    47.6881  reference    47.6881 min  diff 0.00000%
+PASS  camotics_botomata_bottom.nc        T   2  engine    35.7993  reference    35.7993 min  diff 0.00000%
+PASS  camotics_botomata_bottom.nc        T   3  engine     8.7528  reference     8.7528 min  diff 0.00000%
+PASS  camotics_buildbotics.gcode         T   2  engine     1.7506  reference     1.7506 min  diff 0.00000%
+PASS  camotics_cds.gcode                 T   1  engine     5.3609  reference     5.3609 min  diff 0.00000%
+PASS  camotics_locket_outside.ngc        T   1  engine     1.0346  reference     1.0346 min  diff 0.00000%
+PASS  camotics_locket_outside.ngc        T   2  engine     2.2777  reference     2.2777 min  diff 0.00000%
+PASS  camotics_locket_outside.ngc        Tnone  engine     4.4766  reference     4.4766 min  diff 0.00000%
+PASS  camotics_scorpion.nc               T   1  engine     1.3704  reference     1.3704 min  diff 0.00000%
+PASS  camotics_wave.gcode                T   3  engine    12.8916  reference    12.8916 min  diff 0.00000%
+PASS  demo_facemill_plate.nc             T   1  engine     7.4140  reference     7.4140 min  diff 0.00000%
+PASS  demo_facemill_plate.nc             T   2  engine     1.4400  reference     1.4400 min  diff 0.00000%
+PASS  demo_facemill_plate.nc             T   3  engine     3.3150  reference     3.3150 min  diff 0.00000%
+PASS  linuxcnc_comp-g1.ngc               T   0  engine     0.0000  reference     0.0000 min  diff 0.00000%
+PASS  linuxcnc_comp-g1.ngc               T   4  engine     0.3746  reference     0.3746 min  diff 0.00000%
+PASS  linuxcnc_comp-g1.ngc               Tnone  engine     0.3216  reference     0.3216 min  diff 0.00000%
+PASS  linuxcnc_gmoccapy_2_tools.ngc      T   1  engine     0.1995  reference     0.1995 min  diff 0.00001%
+PASS  linuxcnc_gmoccapy_2_tools.ngc      T   3  engine     0.2443  reference     0.2443 min  diff 0.00001%
+PASS  linuxcnc_hole-circle.ngc           Tnone  engine     0.3000  reference     0.3000 min  diff 0.00000%
+
+20 of 20 tool totals agree within 0.01%

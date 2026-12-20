@@ -1,0 +1,11 @@
+demo_facemill_plate.nc: 75 lines, 3 tools, 36 feed moves, 20 rapids; warnings: none
+camotics_bear.nc: 15164 lines, 1 tools, 15152 feed moves, 7 rapids; warnings: none
+camotics_botomata_bottom.nc: 6217 lines, 3 tools, 5480 feed moves, 596 rapids; warnings: none
+camotics_buildbotics.gcode: 630 lines, 1 tools, 594 feed moves, 28 rapids; warnings: none
+camotics_cds.gcode: 497 lines, 1 tools, 487 feed moves, 3 rapids; warnings: none
+camotics_locket_outside.ngc: 10291 lines, 3 tools, 10206 feed moves, 79 rapids; warnings: notool (x8662, first at line 6)
+camotics_scorpion.nc: 277 lines, 1 tools, 266 feed moves, 7 rapids; warnings: none
+camotics_wave.gcode: 2310 lines, 1 tools, 1151 feed moves, 2 rapids; warnings: none
+linuxcnc_comp-g1.ngc: 40 lines, 3 tools, 16 feed moves, 4 rapids; warnings: notool (x7, first at line 13); comp (x1, first at line 27)
+linuxcnc_gmoccapy_2_tools.ngc: 94 lines, 2 tools, 8 feed moves, 10 rapids; warnings: comp (x2, first at line 37)
+linuxcnc_hole-circle.ngc: 13 lines, 1 tools, 6 feed moves, 1 rapids; warnings: badword (x1, first at line 10); notool (x6, first at line 10)

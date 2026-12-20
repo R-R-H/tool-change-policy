@@ -21,6 +21,13 @@ Verification: [mill_study/VALIDATION.md](mill_study/VALIDATION.md). `python mill
 
 [docs/planner/index.html](docs/planner/index.html) is a one-page insert change planner: pick material, depth of cut and feed, enter the minutes an insert set has cut, and it shows estimated wear with a safety margin, the planned change point and a recommendation. It uses the time + settings model fitted to all usable NASA tools (`mill_study/export_planner_model.py` writes `docs/planner/model.json`); its margin comes from held-out errors. With GitHub Pages turned on for `/docs`, it is at https://r-r-h.github.io/tool-change-policy/planner/.
 
+## G-code tool-life checker (web tool)
+
+[docs/gcode-checker/index.html](docs/gcode-checker/index.html) reads a CNC milling program, totals feed-move minutes per tool, compares them with tool-life limits (the NASA face-mill model above for face mills in its tested range, user-entered limits for other tools), flags tools that run out mid-job, suggests change points and prints a setup sheet with tool-life counter values. With GitHub Pages on, it is at https://r-r-h.github.io/tool-change-policy/gcode-checker/.
+
+- 46 of 46 hand-calculated checks pass; 20 of 20 tool totals across 11 programs (35,533 public program lines) agree with an independent Python re-computation within 0.01%.
+- Details, method and limits: [gcode_checker/README.md](gcode_checker/README.md), [gcode_checker/VALIDATION.md](gcode_checker/VALIDATION.md).
+
 ## Method study (synthetic data): AI4I 2020
 
 The first study used the synthetic AI4I 2020 dataset to build and validate the method: a load-adjusted tool-change advisor, a replay dashboard, and an independent check against the dataset's documented rules.
@@ -60,6 +67,8 @@ figures/             fig1 failure modes, fig2 overstrain boundary, fig3 policy t
 outputs/             boundaries.csv, policy_comparison.csv, fixed_interval_sweep.csv,
                      safety_factor_sensitivity.csv, summary.txt (every quoted number)
 data/                put ai4i2020.csv here (not committed; see below)
+docs/gcode-checker/  G-code tool-life checker (index.html, engine.js, demo program)
+gcode_checker/       checker tests: hand checks (Node), independent Python cross-check, sample fetcher
 ```
 
 ## Reproduce
