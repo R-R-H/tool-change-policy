@@ -1,0 +1,9 @@
+evaluation,policy,tool_failures_baseline,tool_failures_avoided,pct_tool_failures_avoided,tool_failures_remaining,all_failures_remaining,tools_per_10k_min,mean_planned_life_min,pct_more_tools_vs_current
+full data,current practice (est.),141,0,0.0,141,339,46.32,215.9,0.0
+full data,fixed 195 min,141,117,82.98,24,233,51.28,195.0,10.72
+full data,"load-adjusted (SF 0.90, cap 195)",141,141,100.0,0,216,51.82,193.26,11.87
+full data,fixed 171 min (matches load-adjusted),141,141,100.0,0,216,58.48,171.0,26.26
+held-out 30% test,current practice (est.),42,0,0.0,42,101,46.32,215.9,0.0
+held-out 30% test,fixed 195 min,42,32,76.19,10,71,51.28,195.0,10.72
+held-out 30% test,"load-adjusted (SF 0.90, cap 195)",42,42,100.0,0,64,51.88,193.06,12.01
+held-out 30% test,fixed 171 min (matches load-adjusted),42,42,100.0,0,64,58.48,171.0,26.26

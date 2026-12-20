@@ -1,0 +1,10 @@
+policy,tools_used,cutting_min,tools_per_10k_min,OSF,TWF,tool_failures,all_failures,alerts_strain,alerts_cap,pct_more_tools_vs_recorded
+recorded (no advisor),120,26006.0,46.14,98,46,141,339,0,0,0.0
+"advisor (SF 0.90, cap 195 min)",139,26006.0,53.45,0,0,0,216,68,70,15.83
+"advisor (SF 1.00, cap 195 min)",136,26006.0,52.3,0,0,0,216,22,113,13.33
+"advisor (SF 0.80, cap 195 min)",151,26006.0,58.06,0,0,0,216,132,18,25.83
+fixed 195 min,134,26006.0,51.53,18,0,18,226,0,133,11.67
+fixed 170 min,154,26006.0,59.22,5,0,5,216,0,153,28.33
+fixed 150 min,175,26006.0,67.29,0,0,0,216,0,174,45.83
+fixed 140 min,188,26006.0,72.29,0,0,0,216,0,187,56.67
+fixed 130 min,202,26006.0,77.67,0,0,0,216,0,201,68.33

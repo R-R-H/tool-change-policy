@@ -1,0 +1,126 @@
+ratio,policy,cost_per_good_min,best_setting,late
+1.0,reactive (run to the wear limit),0.07646,,13
+1.0,scheduled (share of replicate tool's life),0.05911,0.75,3
+1.0,model: time + settings,0.06153,0.28,5
+1.0,condition: sensors only,0.06195,0.2,2
+1.0,condition: time + settings + sensors,0.0626,0.22,3
+1.212,reactive (run to the wear limit),0.08426,,13
+1.212,scheduled (share of replicate tool's life),0.06133,0.75,3
+1.212,model: time + settings,0.06448,0.26,4
+1.212,condition: sensors only,0.063,0.18,1
+1.212,condition: time + settings + sensors,0.06494,0.22,3
+1.468,reactive (run to the wear limit),0.09368,,13
+1.468,scheduled (share of replicate tool's life),0.064,0.75,3
+1.468,model: time + settings,0.06798,0.26,4
+1.468,condition: sensors only,0.06406,0.18,1
+1.468,condition: time + settings + sensors,0.06777,0.22,3
+1.778,reactive (run to the wear limit),0.1051,,13
+1.778,scheduled (share of replicate tool's life),0.06723,0.75,3
+1.778,model: time + settings,0.07223,0.26,4
+1.778,condition: sensors only,0.06535,0.18,1
+1.778,condition: time + settings + sensors,0.07119,0.22,3
+2.154,reactive (run to the wear limit),0.11894,,13
+2.154,scheduled (share of replicate tool's life),0.0702,0.55,1
+2.154,model: time + settings,0.07609,0.14,0
+2.154,condition: sensors only,0.0669,0.18,1
+2.154,condition: time + settings + sensors,0.07534,0.22,3
+2.61,reactive (run to the wear limit),0.13572,,13
+2.61,scheduled (share of replicate tool's life),0.07218,0.55,1
+2.61,model: time + settings,0.07609,0.14,0
+2.61,condition: sensors only,0.06879,0.18,1
+2.61,condition: time + settings + sensors,0.08038,0.22,3
+3.162,reactive (run to the wear limit),0.15604,,13
+3.162,scheduled (share of replicate tool's life),0.07254,0.45,0
+3.162,model: time + settings,0.07609,0.14,0
+3.162,condition: sensors only,0.07108,0.18,1
+3.162,condition: time + settings + sensors,0.08648,0.22,3
+3.831,reactive (run to the wear limit),0.18067,,13
+3.831,scheduled (share of replicate tool's life),0.07254,0.45,0
+3.831,model: time + settings,0.07609,0.14,0
+3.831,condition: sensors only,0.07385,0.18,1
+3.831,condition: time + settings + sensors,0.09387,0.22,3
+4.642,reactive (run to the wear limit),0.21052,,13
+4.642,scheduled (share of replicate tool's life),0.07254,0.45,0
+4.642,model: time + settings,0.07609,0.14,0
+4.642,condition: sensors only,0.07721,0.18,1
+4.642,condition: time + settings + sensors,0.10283,0.22,3
+5.623,reactive (run to the wear limit),0.24664,,13
+5.623,scheduled (share of replicate tool's life),0.07254,0.45,0
+5.623,model: time + settings,0.07609,0.14,0
+5.623,condition: sensors only,0.08127,0.18,1
+5.623,condition: time + settings + sensors,0.11366,0.22,3
+6.813,reactive (run to the wear limit),0.29044,,13
+6.813,scheduled (share of replicate tool's life),0.07254,0.45,0
+6.813,model: time + settings,0.07609,0.14,0
+6.813,condition: sensors only,0.0862,0.18,1
+6.813,condition: time + settings + sensors,0.12389,0.12,1
+8.254,reactive (run to the wear limit),0.34349,,13
+8.254,scheduled (share of replicate tool's life),0.07254,0.45,0
+8.254,model: time + settings,0.07609,0.14,0
+8.254,condition: sensors only,0.09217,0.18,1
+8.254,condition: time + settings + sensors,0.13246,0.12,1
+10.0,reactive (run to the wear limit),0.40776,,13
+10.0,scheduled (share of replicate tool's life),0.07254,0.45,0
+10.0,model: time + settings,0.07609,0.14,0
+10.0,condition: sensors only,0.0994,0.18,1
+10.0,condition: time + settings + sensors,0.14286,0.12,1
+12.115,reactive (run to the wear limit),0.48562,,13
+12.115,scheduled (share of replicate tool's life),0.07254,0.45,0
+12.115,model: time + settings,0.07609,0.14,0
+12.115,condition: sensors only,0.10816,0.18,1
+12.115,condition: time + settings + sensors,0.15545,0.12,1
+14.678,reactive (run to the wear limit),0.57997,,13
+14.678,scheduled (share of replicate tool's life),0.07254,0.45,0
+14.678,model: time + settings,0.07609,0.14,0
+14.678,condition: sensors only,0.11877,0.18,1
+14.678,condition: time + settings + sensors,0.1707,0.12,1
+17.783,reactive (run to the wear limit),0.69427,,13
+17.783,scheduled (share of replicate tool's life),0.07254,0.45,0
+17.783,model: time + settings,0.07609,0.14,0
+17.783,condition: sensors only,0.13163,0.18,1
+17.783,condition: time + settings + sensors,0.18918,0.12,1
+21.544,reactive (run to the wear limit),0.83272,,13
+21.544,scheduled (share of replicate tool's life),0.07254,0.45,0
+21.544,model: time + settings,0.07609,0.14,0
+21.544,condition: sensors only,0.14721,0.18,1
+21.544,condition: time + settings + sensors,0.21157,0.12,1
+26.102,reactive (run to the wear limit),1.00051,,13
+26.102,scheduled (share of replicate tool's life),0.07254,0.45,0
+26.102,model: time + settings,0.07609,0.14,0
+26.102,condition: sensors only,0.16609,0.18,1
+26.102,condition: time + settings + sensors,0.2387,0.12,1
+31.623,reactive (run to the wear limit),1.20375,,13
+31.623,scheduled (share of replicate tool's life),0.07254,0.45,0
+31.623,model: time + settings,0.07609,0.14,0
+31.623,condition: sensors only,0.18895,0.18,1
+31.623,condition: time + settings + sensors,0.27157,0.12,1
+38.312,reactive (run to the wear limit),1.44998,,13
+38.312,scheduled (share of replicate tool's life),0.07254,0.45,0
+38.312,model: time + settings,0.07609,0.14,0
+38.312,condition: sensors only,0.21665,0.18,1
+38.312,condition: time + settings + sensors,0.31138,0.12,1
+46.416,reactive (run to the wear limit),1.74831,,13
+46.416,scheduled (share of replicate tool's life),0.07254,0.45,0
+46.416,model: time + settings,0.07609,0.14,0
+46.416,condition: sensors only,0.25022,0.18,1
+46.416,condition: time + settings + sensors,0.35962,0.12,1
+56.234,reactive (run to the wear limit),2.10973,,13
+56.234,scheduled (share of replicate tool's life),0.07254,0.45,0
+56.234,model: time + settings,0.07609,0.14,0
+56.234,condition: sensors only,0.29088,0.18,1
+56.234,condition: time + settings + sensors,0.41806,0.12,1
+68.129,reactive (run to the wear limit),2.5476,,13
+68.129,scheduled (share of replicate tool's life),0.07254,0.45,0
+68.129,model: time + settings,0.07609,0.14,0
+68.129,condition: sensors only,0.34014,0.18,1
+68.129,condition: time + settings + sensors,0.48886,0.12,1
+82.54,reactive (run to the wear limit),3.0781,,13
+82.54,scheduled (share of replicate tool's life),0.07254,0.45,0
+82.54,model: time + settings,0.07609,0.14,0
+82.54,condition: sensors only,0.39983,0.18,1
+82.54,condition: time + settings + sensors,0.57464,0.12,1
+100.0,reactive (run to the wear limit),3.72084,,13
+100.0,scheduled (share of replicate tool's life),0.07254,0.45,0
+100.0,model: time + settings,0.07609,0.14,0
+100.0,condition: sensors only,0.47214,0.18,1
+100.0,condition: time + settings + sensors,0.67857,0.12,1

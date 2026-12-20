@@ -1,0 +1,47 @@
+PASS  MAE A_twin (mm): SQL 0.0808 | Python 0.0808
+PASS  MAE B_time (mm): SQL 0.0776 | Python 0.0776
+PASS  MAE C_sensor (mm): SQL 0.1094 | Python 0.1094
+PASS  MAE E_time_sensor (mm): SQL 0.0792 | Python 0.0792
+tool lives (min, SQL): {1: 29.3, 2: 43.8, 3: 59.4, 4: 20.5, 5: 6.2, 7: 14.2, 8: 6.0, 9: 23.6, 10: 23.7, 11: 55.8, 12: 40.5, 13: 15.3, 14: 10.6, 15: 6.7, 16: 4.1}
+PASS  tool life, case 1 (min): SQL 29.3333 | Python 29.3333
+PASS  tool life, case 2 (min): SQL 43.8000 | Python 43.8000
+PASS  tool life, case 3 (min): SQL 59.4000 | Python 59.4000
+PASS  tool life, case 4 (min): SQL 20.4545 | Python 20.4545
+PASS  tool life, case 5 (min): SQL 6.2000 | Python 6.2000
+PASS  tool life, case 7 (min): SQL 14.2000 | Python 14.2000
+PASS  tool life, case 8 (min): SQL 6.0000 | Python 6.0000
+PASS  tool life, case 9 (min): SQL 23.6364 | Python 23.6364
+PASS  tool life, case 10 (min): SQL 23.7273 | Python 23.7273
+PASS  tool life, case 11 (min): SQL 55.8000 | Python 55.8000
+PASS  tool life, case 12 (min): SQL 40.5000 | Python 40.5000
+PASS  tool life, case 13 (min): SQL 15.3333 | Python 15.3333
+PASS  tool life, case 14 (min): SQL 10.6364 | Python 10.6364
+PASS  tool life, case 15 (min): SQL 6.6667 | Python 6.6667
+PASS  tool life, case 16 (min): SQL 4.1250 | Python 4.1250
+tools in decision analysis (SQL): [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 16]
+PASS  late changes, reactive (run to the wear limit) @ None: SQL 13.0000 | Python 13.0000
+PASS  good minutes, reactive (run to the wear limit) @ None: SQL 353.1462 | Python 353.1460
+PASS  cost/1000 min at r=10, reactive (run to the wear limit) @ None: SQL 407.7631 | Python 407.7634
+PASS  late changes, scheduled (share of replicate tool's life) @ 0.45: SQL 0.0000 | Python 0.0000
+PASS  good minutes, scheduled (share of replicate tool's life) @ 0.45: SQL 193.0000 | Python 193.0000
+PASS  cost/1000 min at r=10, scheduled (share of replicate tool's life) @ 0.45: SQL 72.5389 | Python 72.5389
+PASS  late changes, scheduled (share of replicate tool's life) @ 0.75: SQL 3.0000 | Python 3.0000
+PASS  good minutes, scheduled (share of replicate tool's life) @ 0.75: SQL 287.5795 | Python 287.5800
+PASS  cost/1000 min at r=10, scheduled (share of replicate tool's life) @ 0.75: SQL 153.0011 | Python 153.0009
+PASS  late changes, model: time + settings @ 0.14: SQL 0.0000 | Python 0.0000
+PASS  good minutes, model: time + settings @ 0.14: SQL 184.0000 | Python 184.0000
+PASS  cost/1000 min at r=10, model: time + settings @ 0.14: SQL 76.0870 | Python 76.0870
+PASS  late changes, model: time + settings @ 0.28: SQL 5.0000 | Python 5.0000
+PASS  good minutes, model: time + settings @ 0.28: SQL 308.8068 | Python 308.8070
+PASS  cost/1000 min at r=10, model: time + settings @ 0.28: SQL 207.2493 | Python 207.2492
+PASS  late changes, condition: sensors only @ 0.2: SQL 2.0000 | Python 2.0000
+PASS  good minutes, condition: sensors only @ 0.2: SQL 258.2545 | Python 258.2550
+PASS  cost/1000 min at r=10, condition: sensors only @ 0.2: SQL 131.6531 | Python 131.6528
+PASS  late changes, condition: time + settings + sensors @ 0.22: SQL 3.0000 | Python 3.0000
+PASS  good minutes, condition: time + settings + sensors @ 0.22: SQL 271.5795 | Python 271.5800
+PASS  cost/1000 min at r=10, condition: time + settings + sensors @ 0.22: SQL 162.0151 | Python 162.0149
+runs with any signal above 50 (idx, case, run, max): [(17, 2, 1, 1.044564768186717e+34), (94, 12, 1, 2771.2)]
+PASS  number of corrupted runs found: SQL 2.0000 | Python 2.0000
+measured wear going down between runs (case, run, VB, previous VB): [(1, 9, 0.28, 0.29), (1, 17, 0.44, 0.5)]
+
+RESULT: all checks passed

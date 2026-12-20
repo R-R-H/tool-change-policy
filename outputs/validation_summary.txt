@@ -1,0 +1,58 @@
+UNIT CHECKS (asserted)
+  row 1: 1551 rpm = 162.4203 rad/s; P = 42.8 N m x 162.4203 = 6951.6 W
+
+RULE vs LABEL CONFUSION
+                                        TP      TN     FP   FN    match  mismatch  accuracy
+HDF                                  115.0  9885.0    0.0  0.0  10000.0       0.0    1.0000
+PWF                                   95.0  9905.0    0.0  0.0  10000.0       0.0    1.0000
+OSF                                   98.0  9902.0    0.0  0.0  10000.0       0.0    1.0000
+TWF (window 200-240 only)             43.0  9207.0  747.0  3.0   9250.0     750.0    0.9250
+Machine failure = OR(5 mode labels)  330.0  9643.0   18.0  9.0   9973.0      27.0    0.9973
+
+HDF WITH DECIMAL-EXACT dT (rounded to the data's 0.1 K)
+  {'TP': 103, 'TN': 9885, 'FP': 0, 'FN': 12, 'match': 9988, 'mismatch': 12, 'accuracy': 0.9988}
+
+FAILURES WITH NO MODE FLAG: 9
+ UDI Type   dT  rpm    T       P  wear  osf_ratio
+1438    H 11.1 1439 45.2 6811.27    40       0.14
+2750    M  9.5 1685 28.9 5099.49   179       0.43
+4045    M  9.0 1419 47.7 7088.09    20       0.08
+4685    M  8.2 1421 44.8 6666.54   101       0.38
+5537    M  9.5 1363 54.0 7707.58   119       0.54
+5942    L 10.1 1438 48.5 7303.47    78       0.34
+6479    L  9.3 1663 29.1 5067.73   145       0.38
+8507    L 11.2 1710 27.3 4888.63   163       0.40
+9016    L 10.9 1431 49.7 7447.74   210       0.95
+
+RNF FLAGS: 19; with machine failure = 1: 1; of those, also another mode: 1
+
+TWF OUTSIDE DOCUMENTED 200-240 MIN
+ UDI Type  wear  OSF
+1997    M   198    0
+2865    H   246    0
+5402    M   253    1
+  documented wear add matched by same row's Type: 0.4635
+  documented wear add matched by previous row's Type: 1.0000
+
+TOOL LIVES FROM THE SEQUENTIAL WEAR RECORD
+  completed tools: 119; ended in TWF: 46; planned: 73
+  lives outside 200-240 min: [198, 198, 199, 246, 246, 253]
+  UDI 9016 (no-mode failure at 210 min) followed by a tool reset: False
+  life mean 215.7 min (TWF 216.4, planned 215.2); range 198-253
+  tools per 10k cutting min (measured): 120 tools / 26006 min = 46.14
+  fixed 143.6 min vs measured practice: 50.9% more tools
+  earlier estimate (2 x mean wear): 215.9 min -> 46.32 tools / 10k min
+
+POLICY RE-CHECK (failures avoided, %, tools/10k min)
+  load-adjusted, data-estimated limits: (141, np.float64(100.0), np.float64(51.82))
+  load-adjusted, documented limits:     (141, np.float64(100.0), np.float64(51.79))
+  type L: max torque 76.6 N m -> fixed interval safe for all observed torques: < 143.6 min
+  type M: max torque 76.2 N m -> fixed interval safe for all observed torques: < 157.5 min
+  type H: max torque 72.8 N m -> fixed interval safe for all observed torques: < 178.6 min
+  type L rows with torque > 11000/171 N m (would overstrain at 171 min): 49
+  fixed 143.6 min (L-safe for all torques): (141, np.float64(100.0), np.float64(69.64))
+
+FAILURES REMAINING AFTER LOAD-ADJUSTED POLICY: 216 -> {'HDF': 115, 'PWF': 92, 'no mode flagged': 9}
+
+PRODUCT MIX
+  data: {'L': 0.6, 'M': 0.3, 'H': 0.1}  (documented: L 0.5, M 0.3, H 0.2)

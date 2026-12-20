@@ -1,0 +1,6 @@
+safety_factor,tool_failures_baseline,tool_failures_avoided,pct_tool_failures_avoided,tool_failures_remaining,all_failures_remaining,tools_per_10k_min,mean_planned_life_min,pct_more_tools_vs_current
+1.0,42,42,100.0,0,64,51.45,194.44,11.08
+0.95,42,42,100.0,0,64,51.6,193.94,11.41
+0.9,42,42,100.0,0,64,51.88,193.06,12.01
+0.85,42,42,100.0,0,64,52.36,191.55,13.05
+0.8,42,42,100.0,0,64,53.18,189.06,14.82

@@ -1,0 +1,4 @@
+Type,n_rows,n_OSF,max_strain_no_OSF,min_strain_with_OSF,bracket_width
+L,6000,87,10993.8,11003.2,9.4
+M,2997,9,11919.8,12337.2,417.4
+H,1003,2,11872.8,13234.8,1362.0

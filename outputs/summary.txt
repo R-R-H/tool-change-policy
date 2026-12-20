@@ -1,0 +1,74 @@
+DATA CHECKS
+  rows: 10000
+  missing_values: 0
+  duplicate_rows: 0
+  product_id_matches_type: True
+  failures_with_no_mode: 9
+  mode_flag_without_failure: 18
+
+WORKED EXAMPLE (row UDI 1, verified by assert)
+  rpm=1551, torque=42.8 N m -> omega=162.42 rad/s, P=6952 W; wear=0 min -> strain=0 min N m; dT=10.5 K
+
+FAILURE COUNTS
+  machine failures: 339
+  TWF: 46
+  HDF: 115
+  PWF: 95
+  OSF: 98
+  RNF: 19
+  tool-related (TWF or OSF): 141
+
+OTHER FAILURE BOUNDARIES (observed)
+  HDF: max dT among HDF = 8.60 K, max rpm among HDF = 1379
+  rows with dT<8.6 K and rpm<1380: 115, HDF rate there = 1.000
+  PWF power range: 1148 to 10470 W; non-PWF power range 3515 to 8998 W
+  rows with P<3500 W or P>9000 W: 95, PWF rate there = 1.000
+
+OVERSTRAIN BOUNDARY BRACKETS (full data)
+      n_rows  n_OSF  max_strain_no_OSF  min_strain_with_OSF  bracket_width
+Type                                                                      
+L       6000     87            10993.8              11003.2            9.4
+M       2997      9            11919.8              12337.2          417.4
+H       1003      2            11872.8              13234.8         1362.0
+  TWF wear range: {'min_wear_TWF': 198, 'max_wear_TWF': 253}
+  TWF rate among rows with wear >= 200 min: 0.056
+
+CURRENT PRACTICE (ESTIMATE)
+  mean observed wear = 107.95 min -> implied replacement age = 215.9 min -> 46.3 tools / 10k min
+
+WEAR CAP: full data 195 min; train split 195 min (train min TWF wear = 198)
+
+TRAIN-SPLIT BOUNDARIES
+      n_rows  n_OSF  max_strain_no_OSF  min_strain_with_OSF  bracket_width
+Type                                                                      
+L       4200     62            10940.8              11019.2           78.4
+M       2098      6            11919.8              12482.1          562.3
+H        703      0            11872.8                  NaN            NaN
+
+POLICY COMPARISON
+       evaluation                                policy  tool_failures_baseline  tool_failures_avoided  pct_tool_failures_avoided  tool_failures_remaining  all_failures_remaining  tools_per_10k_min  mean_planned_life_min  pct_more_tools_vs_current
+        full data               current practice (est.)                     141                      0                       0.00                      141                     339              46.32                 215.90                       0.00
+        full data                         fixed 195 min                     141                    117                      82.98                       24                     233              51.28                 195.00                      10.72
+        full data      load-adjusted (SF 0.90, cap 195)                     141                    141                     100.00                        0                     216              51.82                 193.26                      11.87
+        full data fixed 171 min (matches load-adjusted)                     141                    141                     100.00                        0                     216              58.48                 171.00                      26.26
+held-out 30% test               current practice (est.)                      42                      0                       0.00                       42                     101              46.32                 215.90                       0.00
+held-out 30% test                         fixed 195 min                      42                     32                      76.19                       10                      71              51.28                 195.00                      10.72
+held-out 30% test      load-adjusted (SF 0.90, cap 195)                      42                     42                     100.00                        0                      64              51.88                 193.06                      12.01
+held-out 30% test fixed 171 min (matches load-adjusted)                      42                     42                     100.00                        0                      64              58.48                 171.00                      26.26
+
+SAFETY FACTOR SENSITIVITY (held-out test)
+ safety_factor  tool_failures_baseline  tool_failures_avoided  pct_tool_failures_avoided  tool_failures_remaining  all_failures_remaining  tools_per_10k_min  mean_planned_life_min  pct_more_tools_vs_current
+          1.00                      42                     42                      100.0                        0                      64              51.45                 194.44                      11.08
+          0.95                      42                     42                      100.0                        0                      64              51.60                 193.94                      11.41
+          0.90                      42                     42                      100.0                        0                      64              51.88                 193.06                      12.01
+          0.85                      42                     42                      100.0                        0                      64              52.36                 191.55                      13.05
+          0.80                      42                     42                      100.0                        0                      64              53.18                 189.06                      14.82
+
+TOOL FAILURES NOT AVOIDED BY LOAD-ADJUSTED RULE (full data): 0
+Empty DataFrame
+Columns: [Type, wear_min, torque_Nm, strain_minNm, TWF, OSF]
+Index: []
+
+PLANNED TOOL LIFE
+  load-adjusted: median 195 min, 5th pct 181, 95th pct 195
+  share of jobs where the rule cuts life below 195 min: 0.107

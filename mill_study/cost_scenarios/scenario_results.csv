@@ -1,0 +1,4 @@
+scenario,r,C_change,C_late,run_to_limit,schedule,time_settings_model,model_win_share,schedule_win_share,reactive_win_share,save_schedule_vs_limit,save_model_vs_limit,model_vs_schedule
+Low,3.89,28.92,112.5,6676,3362,2775,0.24,0.282,0.0,3314,3901,587
+Middle,4.75,73.67,350.0,59892,26934,21206,0.2805,0.29,0.0,32958,38686,5728
+High,11.27,102.0,1150.0,469703,134235,78301,0.4455,0.2915,0.0,335468,391402,55934

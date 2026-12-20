@@ -1,0 +1,49 @@
+policy,setting,tools,late,good_min,mean_lost_life_pct
+reactive (run to the wear limit),,14,13,353.146,0.0
+scheduled (share of replicate tool's life),0.4,14,0,182.0,43.824
+scheduled (share of replicate tool's life),0.45,14,0,193.0,41.135
+scheduled (share of replicate tool's life),0.5,14,1,210.125,38.591
+scheduled (share of replicate tool's life),0.55,14,1,230.125,32.451
+scheduled (share of replicate tool's life),0.6,14,2,242.125,33.417
+scheduled (share of replicate tool's life),0.65,14,3,251.58,32.791
+scheduled (share of replicate tool's life),0.7,14,3,278.58,26.383
+scheduled (share of replicate tool's life),0.75,14,3,287.58,19.685
+scheduled (share of replicate tool's life),0.8,14,5,299.549,18.956
+scheduled (share of replicate tool's life),0.85,14,7,320.249,16.716
+scheduled (share of replicate tool's life),0.9,14,8,325.049,18.068
+scheduled (share of replicate tool's life),0.95,14,8,335.049,14.112
+scheduled (share of replicate tool's life),1.0,14,9,339.849,14.743
+scheduled (share of replicate tool's life),1.05,14,11,347.977,9.991
+scheduled (share of replicate tool's life),1.1,14,11,347.977,9.991
+scheduled (share of replicate tool's life),1.15,14,11,350.977,6.582
+scheduled (share of replicate tool's life),1.2,14,11,350.977,6.582
+model: time + settings,0.12,14,0,156.0,51.048
+model: time + settings,0.14,14,0,184.0,44.589
+model: time + settings,0.16,14,1,189.455,45.967
+model: time + settings,0.18,14,2,217.58,40.304
+model: time + settings,0.2,14,3,243.58,36.412
+model: time + settings,0.22,14,3,262.58,27.745
+model: time + settings,0.24,14,4,280.307,23.699
+model: time + settings,0.26,14,4,292.307,21.613
+model: time + settings,0.28,14,5,308.807,18.438
+model: time + settings,0.3,14,6,320.607,15.322
+condition: sensors only,0.12,14,1,183.455,58.834
+condition: sensors only,0.14,14,1,186.455,54.988
+condition: sensors only,0.16,14,1,205.455,50.88
+condition: sensors only,0.18,14,1,241.455,41.118
+condition: sensors only,0.2,14,2,258.255,40.62
+condition: sensors only,0.22,14,3,267.255,36.115
+condition: sensors only,0.24,14,5,281.713,33.714
+condition: sensors only,0.26,14,5,290.713,30.827
+condition: sensors only,0.28,14,8,301.44,34.289
+condition: sensors only,0.3,14,8,304.44,30.768
+condition: time + settings + sensors,0.12,14,1,168.0,51.741
+condition: time + settings + sensors,0.14,14,2,188.455,49.688
+condition: time + settings + sensors,0.16,14,2,202.455,46.574
+condition: time + settings + sensors,0.18,14,3,231.58,40.328
+condition: time + settings + sensors,0.2,14,3,249.58,35.535
+condition: time + settings + sensors,0.22,14,3,271.58,23.978
+condition: time + settings + sensors,0.24,14,4,286.307,22.735
+condition: time + settings + sensors,0.26,14,5,301.107,19.708
+condition: time + settings + sensors,0.28,14,6,305.907,21.096
+condition: time + settings + sensors,0.3,14,8,325.743,15.648

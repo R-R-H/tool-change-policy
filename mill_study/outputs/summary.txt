@@ -1,0 +1,64 @@
+RUNS 167 | tools (cases) 16 | VB measured 146
+CORRUPTED RUNS REMOVED (idx, case, run, max |value|): [(17, 2, 1, 1.044564768186717e+34), (94, 12, 1, 2771.189697265625)]
+
+WITHIN-TOOL SPEARMAN WITH VB (median, tools):
+  smcDC_mean           1.00  (14)
+  smcAC_std            1.00  (14)
+  AE_table_mean        0.96  (14)
+  AE_spindle_mean      0.92  (14)
+  smcDC_std            0.91  (14)
+  smcAC_mean           0.77  (14)
+  AE_spindle_std       0.76  (14)
+  AE_table_std         0.73  (14)
+  vib_spindle_std     -0.32  (14)
+  vib_table_std       -0.59  (14)
+  vib_table_mean      -0.62  (14)
+  vib_spindle_mean    -0.82  (14)
+
+TOOLS SCORED: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13), np.int64(14), np.int64(15), np.int64(16)]
+
+WEAR ESTIMATE ERROR, leave-one-tool-out (mm):
+  A_twin         MAE 0.081  median 0.050  n 138
+  B_time         MAE 0.078  median 0.054  n 144
+  C_sensor       MAE 0.109  median 0.077  n 144
+  E_time_sensor  MAE 0.079  median 0.056  n 144
+
+TOOL LIFE TO 0.30 mm (min): {1: np.float64(29.3), 2: np.float64(43.8), 3: np.float64(59.4), 4: np.float64(20.5), 5: np.float64(6.2), 7: np.float64(14.2), 8: np.float64(6.0), 9: np.float64(23.6), 10: np.float64(23.7), 11: np.float64(55.8), 12: np.float64(40.5), 13: np.float64(15.3), 14: np.float64(10.6), 15: np.float64(6.7), 16: np.float64(4.1)}
+TWIN-TOOL LIFE DIFFERENCE (% of pair mean): [(1, 9, 22), (2, 12, 8), (3, 11, 6), (4, 10, 15), (5, 16, 40), (7, 13, 8), (8, 14, 56)]
+MINUTES BETWEEN WEAR MEASUREMENTS: median 5.0 range 2.0 13.0
+TOOLS IN DECISION AND COST ANALYSIS (all have a twin): [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13), np.int64(14), np.int64(16)]
+
+ZERO-LATE SETTING WITH LEAST LOST LIFE, per policy:
+  reactive (run to the wear limit)       never reaches zero late changes
+  scheduled (share of replicate tool's life) {'setting': 0.45, 'mean_lost_life_pct': 41.14}
+  model: time + settings                 {'setting': 0.14, 'mean_lost_life_pct': 44.59}
+  condition: sensors only                never reaches zero late changes
+  condition: time + settings + sensors   never reaches zero late changes
+
+CHEAPEST POLICY BY COST RATIO (failure cost / tool cost):
+  from r =    1.00: scheduled (share of replicate tool's life)
+  from r =    1.78: condition: sensors only
+  from r =    3.83: scheduled (share of replicate tool's life)
+SCHEDULED BEATS REACTIVE FROM r = 1.0
+RATIOS WHERE 'condition: sensors only' BEATS SCHEDULED: [1.78, 2.15, 2.61, 3.16]
+RATIOS WHERE 'condition: time + settings + sensors' BEATS SCHEDULED: none
+RATIOS WHERE 'model: time + settings' BEATS SCHEDULED: none
+  r =   1.00: {'condition: sensors only': 61.95, 'condition: time + settings + sensors': 62.6, 'model: time + settings': 61.53, 'reactive (run to the wear limit)': 76.46, "scheduled (share of replicate tool's life)": 59.11} (cost per 1000 good min, tool units)
+  r =  10.00: {'condition: sensors only': 99.4, 'condition: time + settings + sensors': 142.86, 'model: time + settings': 76.09, 'reactive (run to the wear limit)': 407.76, "scheduled (share of replicate tool's life)": 72.54} (cost per 1000 good min, tool units)
+  r = 100.00: {'condition: sensors only': 472.14, 'condition: time + settings + sensors': 678.57, 'model: time + settings': 76.09, 'reactive (run to the wear limit)': 3720.84, "scheduled (share of replicate tool's life)": 72.54} (cost per 1000 good min, tool units)
+
+HELD-OUT (setting chosen on the other 13 tools) CHEAPEST POLICY BY COST RATIO:
+  from r =    1.00: scheduled (share of replicate tool's life)
+  from r =    1.78: condition: sensors only
+  from r =    3.16: model: time + settings
+  r =   1.00: {'condition: sensors only': 68.2, 'condition: time + settings + sensors': 68.07, 'model: time + settings': 66.31, 'reactive (run to the wear limit)': 76.46, "scheduled (share of replicate tool's life)": 59.11} | late: {'reactive (run to the wear limit)': 13, "scheduled (share of replicate tool's life)": 3, 'model: time + settings': 6, 'condition: sensors only': 3, 'condition: time + settings + sensors': 5}
+  r =  10.00: {'condition: sensors only': 138.07, 'condition: time + settings + sensors': 252.03, 'model: time + settings': 76.09, 'reactive (run to the wear limit)': 407.76, "scheduled (share of replicate tool's life)": 123.63} | late: {'reactive (run to the wear limit)': 13, "scheduled (share of replicate tool's life)": 1, 'model: time + settings': 0, 'condition: sensors only': 2, 'condition: time + settings + sensors': 3}
+  r = 100.00: {'condition: sensors only': 869.02, 'condition: time + settings + sensors': 1233.75, 'model: time + settings': 76.09, 'reactive (run to the wear limit)': 3720.84, "scheduled (share of replicate tool's life)": 587.25} | late: {'reactive (run to the wear limit)': 13, "scheduled (share of replicate tool's life)": 1, 'model: time + settings': 0, 'condition: sensors only': 2, 'condition: time + settings + sensors': 2}
+
+RESAMPLING (2000 draws of 14 tools, seed 7): share of draws where each policy is cheapest
+  r =   1.00: {'reactive (run to the wear limit)': np.float64(0.016), "scheduled (share of replicate tool's life)": np.float64(0.349), 'model: time + settings': np.float64(0.26), 'condition: sensors only': np.float64(0.216), 'condition: time + settings + sensors': np.float64(0.16)}
+  r =   3.16: {'reactive (run to the wear limit)': np.float64(0.0), "scheduled (share of replicate tool's life)": np.float64(0.264), 'model: time + settings': np.float64(0.19), 'condition: sensors only': np.float64(0.45), 'condition: time + settings + sensors': np.float64(0.096)}
+  r =  10.00: {'reactive (run to the wear limit)': np.float64(0.0), "scheduled (share of replicate tool's life)": np.float64(0.29), 'model: time + settings': np.float64(0.442), 'condition: sensors only': np.float64(0.24), 'condition: time + settings + sensors': np.float64(0.029)}
+  r = 100.00: {'reactive (run to the wear limit)': np.float64(0.0), "scheduled (share of replicate tool's life)": np.float64(0.294), 'model: time + settings': np.float64(0.449), 'condition: sensors only': np.float64(0.232), 'condition: time + settings + sensors': np.float64(0.025)}
+  break-even ratio for the time + settings model: found in 0.449 of draws; median 4.64, 10th to 90th percentile 2.61 to 8.25
+  at r = 10, model cost / replicate-schedule cost: median 0.971, 10th to 90th percentile 0.428 to 1.485; model cheaper in 0.536 of draws
