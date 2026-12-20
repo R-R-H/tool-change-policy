@@ -1,26 +1,26 @@
-# AI Assistance Disclosure
+# AI Assistance and Project Contributions
 
-This project was developed with help from Claude (Anthropic), an AI assistant, which acted as a mentor and coding partner.
-
-## What the AI did
-
-- Proposed the engineering question (when to replace a cutting tool) for the AI4I 2020 dataset and, later, for the NASA milling data
-- Wrote the Python analysis scripts (`ai4i_study/analysis.py`, `ai4i_study/validation.py`, `ai4i_study/advisor.py`, `mill_study/mill_study.py`), the SQL cross-check (`mill_study/verify_sql.py`), the figures, the web pages in `docs/` (replay dashboard and insert change planner), and drafts of the reports and the technical brief
-- Wrote the G-code tool-life checker (`docs/gcode-checker/`), its hand-calculated tests, the independent Python cross-check and the demo test program in `gcode_checker/`
-- Suggested the verification methods: leave-one-tool-out testing, held-out policy tuning, 2,000-draw resampling and an independent SQLite re-computation
+This project was developed with Claude (Anthropic) as an AI coding and engineering assistant. I set the direction, chose the data, reviewed the results and decided what to publish.
 
 ## What I did
 
-- Set the goal and the ground rules: an industry-style investigation, no fabricated measurements or savings, and no causal claims from correlation
-- Asked for every result to be validated against the documented UCI dataset rules, and spot-checked values myself (mechanical power for individual records, failure and mismatch counts, power-threshold counts)
-- Found and supplied the NASA Ames milling dataset so the method could be tested on measured tool wear instead of synthetic data
-- Pushed back when the outputs were not convincing enough, which led to the second study, the uncertainty analysis and this technical brief
-- Specified the G-code tool-life checker: feed moves only, the NASA face-mill model for face milling, user limits for other tools, mid-job flags, change points, a setup sheet with counter values, and testing on public sample G-code
+- Set the investigation goals and ground rules: an industry-style study, no fabricated measurements or savings, no causal claims from correlation
+- Found and supplied the measured laboratory milling data (NASA Ames / UC Berkeley) to move the study beyond synthetic data
+- Defined the requirements for the insert change planner and the G-code tool-life checker
+- Spot-checked values myself on the AI4I study: mechanical power for individual records, failure and rule-mismatch counts, and power thresholds
+- Challenged conclusions that weren't convincing, which led to the real-data study, the uncertainty analysis and the technical brief
 - Decided what to keep, how to frame the findings, and what to publish
 
-## Integrity notes
+## What the AI did
 
-- Every number in the reports was computed by the scripts in this repository from public data. None were typed in by hand or invented.
-- Assumptions and estimates are labeled as such in the reports.
-- No dollar savings are claimed: neither dataset contains cost data, so costs are given as ratios.
-- Errors found during review are listed in `ai4i_study/VALIDATION_REPORT.md`, `mill_study/VALIDATION.md` and `gcode_checker/VALIDATION.md`.
+- Proposed the research question and the validation methods (leave-one-tool-out testing, held-out tuning, 2,000-draw resampling, independent SQL and Python re-computation)
+- Wrote the analysis scripts (`ai4i_study/`, `mill_study/`), the SQL cross-check, the web pages in `docs/`, the G-code checker and its tests (`gcode_checker/`)
+- Drafted the reports, the technical brief and the documentation
+
+## Research integrity
+
+- Every reported number is computed by the scripts in this repository from public data.
+- Assumptions and illustrative cost scenarios are labeled; no savings are claimed.
+- Correlation is not presented as causation.
+- Errors found during the work are listed in each validation report: `ai4i_study/VALIDATION_REPORT.md`, `mill_study/VALIDATION.md` and `gcode_checker/VALIDATION.md`.
+- Anyone reusing the code should rerun the verification scripts and read the stated limits.
