@@ -4,3 +4,4 @@ __pycache__/
 *.mat
 
 gcode_checker/samples/public/
+ai4i_study/data/*.csv

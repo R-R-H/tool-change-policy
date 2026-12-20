@@ -32,7 +32,7 @@ Assumption: the torque of each job is known before it runs (from the NC program
 or the previous cycle's spindle load). This is the key requirement for the
 advisor in a real shop.
 
-Usage:  python advisor.py path/to/ai4i2020.csv
+Usage:  python ai4i_study/advisor.py [path/to/ai4i2020.csv]
 Writes: outputs/work_orders_advisor.csv, outputs/replay_summary.csv
 """
 import sys

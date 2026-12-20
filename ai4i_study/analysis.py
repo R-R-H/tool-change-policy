@@ -12,7 +12,7 @@ least sacrificed tool life?
 
 Usage
 -----
-    python analysis.py path/to/ai4i2020.csv
+    python ai4i_study/analysis.py [path/to/ai4i2020.csv]
 
 Outputs (written next to this script)
 -------------------------------------

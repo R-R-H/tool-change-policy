@@ -5,7 +5,7 @@ against the documented AI4I 2020 generation rules (UCI, DOI 10.24432/C5HS5C).
 The rules below are typed from the UCI documentation exactly as written.
 Nothing is tuned to fit the labels.
 
-Usage:  python validation.py path/to/ai4i2020.csv
+Usage:  python ai4i_study/validation.py [path/to/ai4i2020.csv]
 Writes: outputs/validation_summary.txt, outputs/rule_confusion.csv
 """
 import sys

@@ -1,344 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tool-change advisor replay</title>
-<meta name="claude:search" content="An interactive replay of a CNC milling machine log in which a tool-change advisor decides, before each part, whether the cutting tool should be replaced. Pick a policy, move the safety-factor or interval slider and scrub through the log to watch tool wear, failures and work orders. Black and white with a mint panel, like a machine-monitoring or predictive-maintenance dashboard.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Should a Cutting Tool Be Replaced?</title>
+<meta name="description" content="Independent engineering study of CNC tool replacement on NASA milling data, with a face-mill insert change planner and a G-code tool-life checker.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#b8f5d0);--mint:light-dark(#b8f5d0,#0d2a1d);--mute:light-dark(#5c5c5c,#8fbfa6);--line:light-dark(#d9d9d9,#1f3a2c);--soft:light-dark(#f2f2f2,#0a1712)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-small,.note{color:var(--mute);font-size:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-#top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);border-bottom:2px solid var(--ink)}
-#top>*{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-[hidden]{display:none!important}
-#panel{background:var(--mint)}
-h1{font-size:clamp(30px,4.2vw,48px);max-width:18ch}
-.lede{max-width:60ch;margin:14px 0 0}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 12px}
-.seg button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0}
-.ctl label{font-weight:600}
-input[type=range]{width:min(320px,100%);accent-color:var(--ink);height:44px}
-.val{font-family:"Space Grotesk",sans-serif;font-weight:700;min-width:5ch}
-.big{font-size:clamp(56px,9vw,104px)}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-top:22px}
-.kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.1}
-.kpi span{font-size:14px}
-.vs{font-size:14px;margin-top:4px}
-@media(max-width:860px){#top{grid-template-columns:1fr}}
-</style>
-<header id="top">
-  <div>
-    <h1>A tool-change advisor that stopped every tool failure in the replay</h1>
-    <p class="lede">This replays a 10,000-part milling log one part at a time. Before each part, the advisor checks the tool's wear and the part's planned torque. If either is near its limit, it raises a work order to change the tool first. An operator confirms each change; the advisor never stops the machine.</p>
-    <div class="seg" role="group" aria-label="Policy">
-      <button id="p-advisor" data-p="advisor" aria-pressed="true">Advisor</button>
-      <button id="p-fixed" data-p="fixed" aria-pressed="false">Fixed interval</button>
-      <button id="p-recorded" data-p="recorded" aria-pressed="false">Recorded log (no advisor)</button>
-    </div>
-    <div class="ctl" id="c-sf"><label for="sf">Safety factor</label><input id="sf" type="range" min="0.70" max="1.00" step="0.01" value="0.90"><span class="val" id="sf-v">0.90</span><small>change at this share of the overstrain limit</small></div>
-    <div class="ctl" id="c-iv" hidden><label for="iv">Change every</label><input id="iv" type="range" min="100" max="197" step="1" value="170"><span class="val" id="iv-v">170 min</span><small>of tool wear</small></div>
-  </div>
-  <aside id="panel" aria-live="polite">
-    <div class="big" id="k-tool">0</div>
-    <div>tool-related failures <span id="k-tool-vs" class="vs"></span></div>
-    <div class="kpis">
-      <div class="kpi"><b id="k-tools">139</b><span>tools used</span></div>
-      <div class="kpi"><b id="k-rate">53.5</b><span>tools per 10k cutting min</span></div>
-      <div class="kpi"><b id="k-all">216</b><span>failures of any kind</span></div>
-      <div class="kpi"><b id="k-wo">138</b><span>work orders raised</span></div>
-    </div>
-    <p class="vs" id="k-note"></p>
-  </aside>
-</header>
-
-<style>
-#replay h2,#trade h2,#orders h2,#how h2{font-size:clamp(24px,3vw,34px);max-width:30ch}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0}
-.bar button{min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);border-radius:10px;cursor:pointer;font-weight:600}
-#win{flex:1 1 220px;width:auto}
-#chart{width:100%;height:clamp(260px,38vw,420px);display:block;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:10px}
-.keys i{display:inline-block;width:18px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
-.keys i.d{border-top:2px dotted var(--mute)}
-.keys i.c{border-top:2px dashed var(--ink)}
-</style>
-<section class="band" id="replay"><div class="wrap">
-  <h2>Watch the tool wear, part by part</h2>
-  <div class="bar">
-    <button id="back" aria-label="Previous window">◀</button>
-    <button id="play" aria-pressed="false">Play</button>
-    <button id="fwd" aria-label="Next window">▶</button>
-    <label for="win" class="note">Parts</label>
-    <input id="win" type="range" min="0" max="9400" step="1" value="0">
-    <span class="val" id="win-v">1 to 600</span>
-  </div>
-  <svg id="chart" role="img" aria-label="Tool wear across the selected window of parts"></svg>
-  <div class="keys">
-    <span><i></i>tool wear on the current tool</span>
-    <span><i class="d"></i>wear at which this part's torque reaches the strain trigger</span>
-    <span><i class="c"></i>wear cap</span>
-    <span>▲ work order (tool change)</span>
-    <span>✕ tool failure</span>
-  </div>
-</div></section>
-
-<style>
-#trade{background:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
-#tchart{width:100%;height:clamp(260px,32vw,380px);display:block}
-.facts{display:grid;gap:14px}
-.facts div{border-top:2px solid var(--ink);padding-top:10px}
-.facts b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block;line-height:1.1}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-</style>
-<section class="band" id="trade"><div class="wrap two">
-  <div>
-    <h2>The advisor gets to zero failures with fewer extra tools</h2>
-    <p class="note">Every fixed interval from 100 to 197 min and every safety factor from 0.70 to 1.00, replayed over the whole log. Your current setting is circled.</p>
-    <svg id="tchart" role="img" aria-label="Tool failures against tools used for each policy setting"></svg>
-  </div>
-  <div class="facts">
-    <div><b>46.1 → 53.4</b>tools per 10k cutting min, recorded log vs. the advisor at safety factor 0.90 (+15.8%)</div>
-    <div><b>141 → 0</b>tool wear and overstrain failures in the replay</div>
-    <div><b>172 min</b>longest fixed interval with zero failures in this log, at 58.8 tools per 10k min. Shorter ones can do worse (170 min lets 5 through), because a fixed interval only works if no high-torque part lands late in a tool's life.</div>
-    <div><b>under 143.6 min</b>fixed interval that stays safe for every torque seen in the log, at roughly 72 tools per 10k min.</div>
-  </div>
-</div></section>
-
-<style>
-.tw{overflow-x:auto;border-top:2px solid var(--ink)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
-th{font-weight:600}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;font-weight:600}
-.tag.s{background:var(--mint)}
-#copy{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;font-weight:600;cursor:pointer}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
-</style>
-<section class="band" id="orders"><div class="wrap">
-  <h2>Work orders in this window</h2>
-  <div class="bar"><button id="copy">Copy all work orders as CSV</button><span class="note" id="copy-msg"></span></div>
-  <div class="tw"><table class="stack" id="wo"><thead><tr><th>Before part</th><th>Tool</th><th>Reason</th><th class="n">Wear (min)</th><th class="n">Planned torque (N·m)</th><th>Part</th><th class="n">% of strain limit</th></tr></thead><tbody></tbody></table></div>
-  <p class="note" id="wo-empty" hidden>No work orders in this window.</p>
-</div></section>
-
-<style>
-.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
-.rule div{background:var(--mint);padding:18px;border-radius:14px}
-.rule b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;margin-bottom:6px}
-ul{padding-left:20px;max-width:75ch}
-li{margin:6px 0}
-</style>
-<section class="band" id="how"><div class="wrap">
-  <h2>How the advisor decides, and what this replay can't show</h2>
-  <div class="rule">
-    <div><b>Wear cap</b>Change the tool before any part that would take its wear past 195 min. In the log, tools end their life between 198 and 253 min, so this stops every tool wear failure.</div>
-    <div><b>Strain trigger</b>Change the tool when wear × planned torque reaches the safety factor × the overstrain limit for the part: 11,000 (L), 12,000 (M) or 13,000 (H) min·N·m.</div>
-    <div><b>Human in the loop</b>Each trigger becomes a work order for the operator to confirm. Nothing stops or overrides the machine.</div>
-  </div>
-  <ul>
-    <li><b>Synthetic data.</b> The AI4I 2020 dataset was generated from documented rules, so a perfect score here shows the logic works, not real-shop savings.</li>
-    <li><b>Torque known in advance.</b> The strain trigger needs each part's torque before it runs, from the NC program or the previous cycle's spindle load.</li>
-    <li><b>Heat and power failures are untouched.</b> They depend on speed, torque and temperature, not on the tool, so at least 216 failures remain under any tool policy, even one that prevents every tool failure (207 heat or power, 9 with no failure mode recorded).</li>
-    <li><b>No costs.</b> Whether about 16% more tools is worth it depends on what a failure costs your shop.</li>
-  </ul>
-  <p class="note" id="src">Data: AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, DOI 10.24432/C5HS5C (CC BY 4.0). Replay logic matches advisor.py in the project repository.</p>
-</div></section>
-
-<script src="engine.js"></script>
-<script>
-{
-const $ = id => document.getElementById(id);
-const S = { policy: "advisor", sf: 0.90, iv: 170, start: 0 };
-const W = 600;
-let D = null, R = null, REC = null, sweep = null, timer = null;
-const NS = "http://www.w3.org/2000/svg";
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-function run() {
-  R = S.policy === "recorded" ? REC
-    : Advisor.replay(D, S.policy, S.policy === "fixed" ? { interval: S.iv } : { sf: S.sf });
-}
-
-function kpis() {
-  $("k-tool").textContent = R.toolFail;
-  $("k-tool-vs").textContent = S.policy === "recorded" ? "" : `(recorded: ${REC.toolFail})`;
-  $("k-tools").textContent = R.tools;
-  $("k-rate").textContent = R.per10k.toFixed(1);
-  $("k-all").textContent = R.all;
-  $("k-wo").textContent = R.orders.length;
-  const pct = 100 * (R.per10k / REC.per10k - 1);
-  $("k-note").textContent = S.policy === "recorded"
-    ? "The log as it happened: tools were replaced or failed at 198 to 253 min."
-    : `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}% tools vs. the recorded log` +
-      (S.policy === "advisor" ? ` · ${R.alertsStrain} strain, ${R.alertsCap} wear-cap orders` : "");
-}
-
-function el(tag, attrs, text) {
-  const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (text != null) e.textContent = text;
-  return e;
-}
-
-function drawReplay() {
-  const svg = $("chart"), w = svg.clientWidth, h = svg.clientHeight;
-  if (!w || !R) return;
-  svg.replaceChildren();
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  const css = getComputedStyle(document.body), ink = css.color;
-  const mute = css.getPropertyValue("--mute").trim() || "#777";
-  const pl = 44, pr = 10, pt = 14, pb = 30;
-  const a = S.start, b = Math.min(a + W, D.type.length);
-  const x = i => pl + (i - a) / (b - a - 1) * (w - pl - pr);
-  const y = v => pt + (1 - Math.min(v, 260) / 260) * (h - pt - pb);
-  for (const v of [0, 50, 100, 150, 200, 250]) {
-    svg.append(el("line", { x1: pl, x2: w - pr, y1: y(v), y2: y(v), stroke: mute, "stroke-opacity": .25 }));
-    svg.append(el("text", { x: pl - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: mute }, v));
-  }
-  svg.append(el("text", { x: 4, y: pt - 2, "font-size": 12, fill: mute }, "wear, min"));
-  // strain trigger per part
-  if (S.policy !== "fixed") {
-    const sf = S.policy === "advisor" ? S.sf : 1;
-    let d = "";
-    for (let i = a; i < b; i++) {
-      const lim = sf * Advisor.LIMIT[D.type[i]] / D.torque[i];
-      if (lim < 260) d += `M${x(i).toFixed(1)},${y(lim).toFixed(1)}h1.2`;
-    }
-    svg.append(el("path", { d, stroke: mute, "stroke-width": 2, fill: "none" }));
-  }
-  // cap
-  const cap = S.policy === "fixed" ? S.iv : S.policy === "advisor" ? 195 : null;
-  if (cap) svg.append(el("line", { x1: pl, x2: w - pr, y1: y(cap), y2: y(cap), stroke: ink, "stroke-dasharray": "6 5", "stroke-width": 1.5 }));
-  // wear
-  let pts = "";
-  for (let i = a; i < b; i++) pts += `${x(i).toFixed(1)},${y(R.wear[i]).toFixed(1)} `;
-  svg.append(el("polyline", { points: pts, fill: "none", stroke: ink, "stroke-width": 2 }));
-  // work orders
-  for (const o of R.orders) if (o.i >= a && o.i < b)
-    svg.append(el("path", { d: `M${x(o.i)},${h - pb + 4}l-6,10h12z`, fill: ink }));
-  // failures
-  for (const e of R.events) if (e.i >= a && e.i < b) {
-    const cx = x(e.i), cy = y(R.wear[e.i]);
-    svg.append(el("path", { d: `M${cx - 6},${cy - 6}l12,12M${cx + 6},${cy - 6}l-12,12`, stroke: ink, "stroke-width": 2.5 }));
-  }
-  $("win-v").textContent = `${a + 1} to ${b}`;
-}
-
-function drawTrade() {
-  const svg = $("tchart"), w = svg.clientWidth, h = svg.clientHeight;
-  if (!w || !sweep) return;
-  svg.replaceChildren();
-  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  const css = getComputedStyle(document.body), ink = css.color;
-  const mute = css.getPropertyValue("--mute").trim() || "#777";
-  const pl = 44, pr = 16, pt = 16, pb = 40;
-  const xs = [REC.per10k, ...sweep.fixed.map(p => p.x), ...sweep.adv.map(p => p.x)];
-  const x0 = Math.floor(Math.min(...xs) / 5) * 5, x1 = Math.ceil(Math.max(...xs) / 5) * 5;
-  const ymax = 150;
-  const x = v => pl + (v - x0) / (x1 - x0) * (w - pl - pr);
-  const y = v => pt + (1 - v / ymax) * (h - pt - pb);
-  for (let v = 0; v <= ymax; v += 50) {
-    svg.append(el("line", { x1: pl, x2: w - pr, y1: y(v), y2: y(v), stroke: mute, "stroke-opacity": .3 }));
-    svg.append(el("text", { x: pl - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: mute }, v));
-  }
-  for (let v = x0; v <= x1; v += 10)
-    svg.append(el("text", { x: x(v), y: h - pb + 18, "text-anchor": "middle", "font-size": 12, fill: mute }, v));
-  svg.append(el("text", { x: w - pr, y: h - 4, "text-anchor": "end", "font-size": 12, fill: mute }, "tools per 10k cutting min →"));
-  svg.append(el("text", { x: 4, y: pt - 4, "font-size": 12, fill: mute }, "tool failures"));
-  svg.append(el("polyline", { points: sweep.fixed.map(p => `${x(p.x)},${y(p.y)}`).join(" "), fill: "none", stroke: mute, "stroke-width": 2 }));
-  for (const p of sweep.adv) svg.append(el("circle", { cx: x(p.x), cy: y(p.y), r: 4, fill: ink }));
-  svg.append(el("rect", { x: x(REC.per10k) - 5, y: y(REC.toolFail) - 5, width: 10, height: 10, fill: "none", stroke: ink, "stroke-width": 2 }));
-  const lab = (px, py, t, anchor) => svg.append(el("text", { x: px, y: py, "font-size": 13, fill: ink, "text-anchor": anchor || "start" }, t));
-  lab(x(REC.per10k) + 10, y(REC.toolFail) + 4, "recorded log");
-  const f150 = sweep.fixed.find(p => p.iv === 150);
-  lab(x(f150.x) + 6, y(f150.y) - 10, "fixed interval");
-  const a9 = sweep.adv.find(p => Math.abs(p.sf - 0.9) < 1e-9);
-  lab(x(a9.x), y(a9.y) - 12, "advisor", "middle");
-  svg.append(el("circle", { cx: x(R.per10k), cy: y(R.toolFail), r: 10, fill: "none", stroke: ink, "stroke-width": 2 }));
-}
-
-function table() {
-  const a = S.start, b = a + W;
-  const rows = R.orders.filter(o => o.i >= a && o.i < b);
-  $("wo").tBodies[0].innerHTML = rows.map(o => `<tr><td>${o.i + 1}</td><td>${o.tool}</td><td><span class="tag ${o.reason === "STRAIN" ? "s" : ""}">${o.reason === "STRAIN" ? "Strain" : "Wear cap"}</span></td><td class="n">${o.wear}</td><td class="n">${o.torque.toFixed(1)}</td><td>${esc(o.type)}</td><td class="n">${o.pct.toFixed(1)}</td></tr>`).join("");
-  $("wo-empty").hidden = rows.length > 0;
-}
-
-function render() {
-  $("c-sf").hidden = S.policy !== "advisor";
-  $("c-iv").hidden = S.policy !== "fixed";
-  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", b.dataset.p === S.policy);
-  $("sf").value = S.sf; $("sf-v").textContent = (+S.sf).toFixed(2);
-  $("iv").value = S.iv; $("iv-v").textContent = `${S.iv} min`;
-  $("win").value = S.start;
-  kpis(); drawReplay(); drawTrade(); table();
-  window.claude?.hot?.snapshot?.(() => ({ ...S }));
-}
-
-function update() { run(); render(); }
-
-function bind() {
-  for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => { S.policy = b.dataset.p; update(); });
-  $("sf").addEventListener("input", e => { S.sf = +(+e.target.value).toFixed(2); update(); });
-  $("iv").addEventListener("input", e => { S.iv = +e.target.value; update(); });
-  $("win").addEventListener("input", e => { S.start = +e.target.value; render(); });
-  const step = dlt => { S.start = Math.max(0, Math.min(D.type.length - W, S.start + dlt)); render(); };
-  $("back").addEventListener("click", () => step(-W));
-  $("fwd").addEventListener("click", () => step(W));
-  $("play").addEventListener("click", () => {
-    if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false"); return; }
-    $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true");
-    timer = setInterval(() => { if (S.start >= D.type.length - W) S.start = 0; step(12); }, 60);
-  });
-  $("copy").addEventListener("click", async () => {
-    const head = "work_order,before_part,tool_id,reason,tool_wear_min,planned_torque_Nm,part_type,strain_pct_of_limit,action";
-    const lines = R.orders.map((o, k) => [k + 1, o.i + 1, o.tool, o.reason, o.wear, o.torque, o.type, o.pct, "Change tool before next part; operator to confirm"].join(","));
-    try { await navigator.clipboard.writeText([head, ...lines].join("\n")); $("copy-msg").textContent = `Copied ${lines.length} work orders.`; }
-    catch { $("copy-msg").textContent = "Copy was blocked by the browser."; }
-  });
-  addEventListener("claude:export", e => e.detail.setRows("#wo", R.orders.map(o => ({
-    "Before part": o.i + 1, Tool: o.tool, Reason: o.reason, "Wear (min)": o.wear,
-    "Planned torque (N·m)": o.torque, Part: o.type, "% of strain limit": o.pct }))));
-  const ro1 = new ResizeObserver(drawReplay); ro1.observe($("chart"));
-  const ro2 = new ResizeObserver(drawTrade); ro2.observe($("tchart"));
-}
-
-async function start(saved) {
-  Object.assign(S, saved || {});
-  const res = await fetch("data.json");
-  D = await res.json();
-  $("win").max = D.type.length - W;
-  REC = Advisor.replay(D, "recorded");
-  const fixed = [], adv = [];
-  for (let iv = 100; iv <= 197; iv++) { const r = Advisor.replay(D, "fixed", { interval: iv }); fixed.push({ iv, x: r.per10k, y: r.toolFail }); }
-  for (let k = 70; k <= 100; k++) { const sf = k / 100, r = Advisor.replay(D, "advisor", { sf }); adv.push({ sf, x: r.per10k, y: r.toolFail }); }
-  fixed.sort((p, q) => p.x - q.x);
-  sweep = { fixed, adv };
-  bind(); update();
-}
-
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-}
-</script>
-</body>
-</html>
+:root{--g:#1f6f50;--ink:#1d2421;--mute:#5d6863;--line:#d9e2dd;--mint:#e8f3ee}
+html{color-scheme:light}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fafcfb}
+header{background:var(--g);color:#fff;padding:40px 24px 34px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{margin:0;font-size:clamp(28px,4.5vw,42px);line-height:1.08}
+header p{margin:10px 0 0;max-width:720px;opacity:.92}
+main{padding:26px 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:19px}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{font-size:12px;font-weight:600;color:var(--g);background:var(--mint);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.btn{margin-top:auto;align-self:flex-start;background:var(--g);color:#fff;text-decoration:none;padding:9px 14px;border-radius:7px;font-weight:600}
+.btn.sec{background:#fff;color:var(--g);border:1px solid var(--g)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+section.find{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.find h2{margin:0 0 8px;font-size:19px}.find ul{margin:0;padding-left:20px}.find li{margin:5px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;font-size:14px}
+.flow span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;color:#fff}.flow b{color:#fff;opacity:.8;font-weight:400}
+footer{padding:0 24px 30px;font-size:13px;color:var(--mute)}a{color:var(--g)}
+</style></head><body>
+<header><div class="wrap">
+<h1>When should a cutting tool be replaced?</h1>
+<p>An independent engineering study of tool replacement on a CNC face mill, using 16 real tool lives from the NASA Ames / UC Berkeley mill data set, and two free tools built on its wear model.</p>
+<div class="flow"><span>NASA mill data</span><b>→</b><span>Face-mill study</span><b>→</b><span>Wear model</span><b>→</b><span>Planner</span><b>+</b><span>G-code checker</span></div>
+</div></header>
+<main><div class="wrap">
+<div class="cards">
+<article class="card"><span class="tag">Tool</span><h2>G-code tool-life checker</h2>
+<p>Load a CNC milling program. See cutting minutes per tool, which tools run out mid-job, where to change them, and print a setup sheet with tool-life counter values.</p>
+<a class="btn" href="gcode-checker/">Open the checker</a></article>
+<article class="card"><span class="tag">Tool</span><h2>Insert change planner</h2>
+<p>Pick material, depth of cut and feed, enter the minutes an insert set has cut, and see estimated wear and the planned change point.</p>
+<a class="btn" href="planner/">Open the planner</a></article>
+<article class="card"><span class="tag">Study, real data</span><h2>Face-mill tool replacement study</h2>
+<p>Run-to-limit vs. scheduled vs. condition-based changes, tested on tools the models never saw and resampled 2,000 times.</p>
+<div class="btns"><a class="btn" href="https://github.com/R-R-H/tool-change-policy/blob/main/mill_study/REPORT.md">Read the report</a><a class="btn sec" href="https://github.com/R-R-H/tool-change-policy/blob/main/mill_study/brief/Tool_Replacement_Study_Brief.pdf">2-page brief</a></div></article>
+<article class="card"><span class="tag">Prototype, synthetic data</span><h2>AI4I 2020 replay dashboard</h2>
+<p>The first version of the method, a load-adjusted tool-change advisor replayed over a synthetic machine log.</p>
+<a class="btn sec" href="ai4i-replay/">Open the dashboard</a></article>
+</div>
+<section class="find"><h2>Main findings</h2><ul>
+<li>Running inserts to the wear limit was the costliest policy once a failure costs more than about 2.6 tool changes; it was cheapest in 0% of 2,000 resampled tool sets.</li>
+<li>Simple sensor levels did not beat cutting time and settings at estimating wear: 0.109 vs 0.078 mm average error on unseen tools.</li>
+<li>With 14 usable tools, the data can't pick a winner between a fixed schedule and a time + settings wear model.</li>
+</ul>
+<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Limits: one machine, one face mill, two lab materials, costs as ratios rather than dollars. The tools are decision support, not a replacement for inspecting the tool.</p></section>
+</div></main>
+<footer class="wrap">Independent study by Wasima Raisha Hussain · <a href="https://www.linkedin.com/in/wrhussain/">LinkedIn</a> · Code and data notes: <a href="https://github.com/R-R-H/tool-change-policy">github.com/R-R-H/tool-change-policy</a></footer>
+</body></html>
