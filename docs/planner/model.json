@@ -1,0 +1,37 @@
+{
+  "intercept": -0.17550657091768057,
+  "coef": {
+    "time": 0.0024425068235955465,
+    "DOC": 0.07563132525891117,
+    "feed": 0.27468772300907157,
+    "steel": 0.023851288766027576,
+    "tD": 0.005363378646317375,
+    "tF": 0.0018132871877324698,
+    "tS": 0.02288409342320106
+  },
+  "heldout_residual_quantiles_mm": {
+    "q50": -0.007629384867760727,
+    "q80": 0.06061192019214054,
+    "q90": 0.09897693276675337,
+    "q95": 0.13741123266987437
+  },
+  "heldout_mae_mm": 0.07758000356288251,
+  "n_tools": 15,
+  "n_points": 144,
+  "limit_mm": 0.3,
+  "ranges": {
+    "DOC_mm": [
+      0.75,
+      1.5
+    ],
+    "feed_mm_rev": [
+      0.25,
+      0.5
+    ],
+    "time_min": [
+      0.0,
+      105.0
+    ]
+  },
+  "source": "NASA Ames / UC Berkeley Mill Data Set; model: StandardScaler + Ridge(alpha=1) on time, DOC, feed, steel and time interactions"
+}

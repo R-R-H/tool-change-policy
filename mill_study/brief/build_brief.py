@@ -62,12 +62,13 @@ def build():
     fw = W - 2 * M
     s = [NextPageTemplate("later")]
 
-    s.append(Paragraph("Simple spindle-current and acoustic sensors did not beat a model built from cutting time and "
-                       "settings, and planned changes cost 66 to 81% less than running inserts to failure.", head))
+    s.append(Paragraph("Simple spindle-current and acoustic sensors did not estimate insert wear better than a model "
+                       "built from cutting time and settings. Planned changes beat running inserts to the limit, but "
+                       "14 tools could not pick the best plan.", head))
 
-    k = [[Paragraph("0.109 → 0.078", kbig), Paragraph("66 to 81%", kbig), Paragraph("41 / 41", kbig)],
+    k = [[Paragraph("0.109 → 0.078", kbig), Paragraph("0 of 2,000", kbig), Paragraph("41 / 41", kbig)],
          [Paragraph("mm wear-estimate error: sensors alone vs. cutting time and settings, on tools the models never saw", klab),
-          Paragraph("lower cost per good cutting minute than running to failure (failure cost = 10 tool changes)", klab),
+          Paragraph("resampled tool sets where running to the limit was cheapest, once a failure costs over 2.6 tool changes", klab),
           Paragraph("independent SQL checks of the key numbers passed", klab)]]
     kt = Table(k, colWidths=[fw / 3] * 3)
     kt.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), MINT), ("VALIGN", (0, 0), (-1, -1), "TOP"),

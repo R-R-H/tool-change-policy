@@ -17,6 +17,10 @@ Reproduce: download `mill.mat` from the NASA Ames Prognostics Data Repository (M
 
 Verification: [mill_study/VALIDATION.md](mill_study/VALIDATION.md). `python mill_study/verify_sql.py path/to/mill.mat` recomputes the key numbers independently in SQL (41 of 41 checks pass).
 
+## Planner tool (built on the real-data model)
+
+[docs/planner/index.html](docs/planner/index.html) is a one-page insert change planner: pick material, depth of cut and feed, enter the minutes an insert set has cut, and it shows estimated wear with a safety margin, the planned change point and a recommendation. It uses the time + settings model fitted to all usable NASA tools (`mill_study/export_planner_model.py` writes `docs/planner/model.json`); its margin comes from held-out errors. With GitHub Pages turned on for `/docs`, it is at https://r-r-h.github.io/tool-change-policy/planner/.
+
 ## Method study (synthetic data): AI4I 2020
 
 The first study used the synthetic AI4I 2020 dataset to build and validate the method: a load-adjusted tool-change advisor, a replay dashboard, and an independent check against the dataset's documented rules.

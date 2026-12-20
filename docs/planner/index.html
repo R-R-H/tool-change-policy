@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face-Mill Insert Change Planner</title>
+<style>
+:root{--g:#1f6f50;--ink:#1d2421;--mute:#5d6863;--line:#d9e2dd;--mint:#e8f3ee;--warn:#9a5a00;--bad:#a8322d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fafcfb}
+header{background:var(--g);color:#fff;padding:18px 24px}header h1{margin:0;font-size:21px}header p{margin:2px 0 0;opacity:.85;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:20px;display:grid;grid-template-columns:300px 1fr;gap:20px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}label:first-child{margin-top:0}
+select,input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.row{display:flex;gap:8px;align-items:center}.row input[type=range]{flex:1}.row output{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:12px;color:var(--mute);margin-top:3px}
+.rec{border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--mint);border-left:5px solid var(--g)}
+.rec.warn{background:#fff6e5;border-color:var(--warn)}.rec.bad{background:#fdecea;border-color:var(--bad)}
+.rec b{font-size:18px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi div{font-size:22px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.note{font-size:12.5px;color:var(--mute)}.note li{margin:3px 0}
+.flag{color:var(--warn);font-size:12.5px;margin-top:8px}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 24px;font-size:12px;color:var(--mute)}
+a{color:var(--g)}
+</style></head><body>
+<header><h1>Face-Mill Insert Change Planner</h1>
+<p>Estimates flank wear from cutting time and settings, using the model fitted to NASA milling data. Decision support for one insert set, not a guarantee.</p></header>
+<main>
+<section class="card" aria-label="Inputs">
+<label for="mat">Workpiece material</label>
+<select id="mat"><option value="0">Cast iron</option><option value="1">Stainless steel (J45)</option></select>
+<label for="doc">Depth of cut</label>
+<div class="row"><input id="doc" type="range" min="0.75" max="1.5" step="0.05" value="0.75"><output id="docv"></output></div>
+<div class="hint">Tested at 0.75 and 1.5 mm; values between are interpolated.</div>
+<label for="feed">Feed</label>
+<div class="row"><input id="feed" type="range" min="0.25" max="0.5" step="0.025" value="0.25"><output id="feedv"></output></div>
+<div class="hint">Tested at 0.25 and 0.5 mm/rev.</div>
+<label for="t">Minutes this insert set has cut</label>
+<input id="t" type="number" min="0" step="0.5" value="10">
+<label for="cyc">Minutes in the next job or cycle</label>
+<input id="cyc" type="number" min="0" step="0.5" value="5">
+<label for="lim">Wear limit, VB</label>
+<div class="row"><input id="lim" type="range" min="0.2" max="0.4" step="0.01" value="0.30"><output id="limv"></output></div>
+<label for="conf">Safety margin</label>
+<select id="conf"><option value="q80">Lean: 80% of held-out points under the margin</option><option value="q90" selected>Standard: 90%</option><option value="q95">Cautious: 95%</option></select>
+<div class="hint">Margin comes from how far measured wear sat above the model on tools it never saw.</div>
+</section>
+<section>
+<div id="rec" class="rec" role="status" aria-live="polite"></div>
+<div class="kpis">
+<div class="kpi"><div id="k1"></div><span>estimated wear now (model, mm)</span></div>
+<div class="kpi"><div id="k2"></div><span>planned change point (min of cutting)</span></div>
+<div class="kpi"><div id="k3"></div><span>minutes left before the change point</span></div>
+</div>
+<div class="card"><svg id="chart" viewBox="0 0 640 320" role="img" aria-label="Estimated wear versus cutting time"></svg>
+<div id="flag" class="flag"></div></div>
+<div class="card note" style="margin-top:14px"><b>How it works</b>
+<ul>
+<li>Estimated wear = a straight-line model in cutting time whose starting level and slope depend on depth of cut, feed and material. Fitted on 144 microscope measurements from 15 tools (NASA Ames / UC Berkeley mill data set).</li>
+<li>Average error on tools the model never saw: 0.078 mm. The shaded band adds the chosen safety margin above the estimate.</li>
+<li>The change point is when estimate + margin reaches the wear limit. In the study, planning changes this way cost far less than running inserts to the limit; whether it beats a good fixed schedule was not settled with 14 tools.</li>
+<li>Limits: one machine (Matsuura MC-510V), a 70 mm face mill with KC710 inserts, fixed speed of 200 m/min, lab roughing conditions. Check it against your own shop's tool lives before relying on it.</li>
+</ul>
+<p>Study, code and validation: <a href="https://github.com/R-R-H/tool-change-policy">github.com/R-R-H/tool-change-policy</a>. Independent study by Wasima Raisha Hussain.</p></div>
+</section></main>
+<footer>Estimates only. Not a substitute for inspecting the insert.</footer>
+<script>
+const M={"intercept": -0.17550657091768057, "coef": {"time": 0.0024425068235955465, "DOC": 0.07563132525891117, "feed": 0.27468772300907157, "steel": 0.023851288766027576, "tD": 0.005363378646317375, "tF": 0.0018132871877324698, "tS": 0.02288409342320106}, "heldout_residual_quantiles_mm": {"q50": -0.007629384867760727, "q80": 0.06061192019214054, "q90": 0.09897693276675337, "q95": 0.13741123266987437}, "heldout_mae_mm": 0.07758000356288251, "n_tools": 15, "n_points": 144, "limit_mm": 0.3, "ranges": {"DOC_mm": [0.75, 1.5], "feed_mm_rev": [0.25, 0.5], "time_min": [0.0, 105.0]}, "source": "NASA Ames / UC Berkeley Mill Data Set; model: StandardScaler + Ridge(alpha=1) on time, DOC, feed, steel and time interactions"};
+const $=id=>document.getElementById(id);
+function params(){const s=+$("mat").value,d=+$("doc").value,f=+$("feed").value,c=M.coef;
+ return{a:M.intercept+c.DOC*d+c.feed*f+c.steel*s, b:c.time+c.tD*d+c.tF*f+c.tS*s, d,f,s};}
+const wear=(p,t)=>Math.max(0,p.a+p.b*t);
+function fmt(x,n){return isFinite(x)?x.toFixed(n):"n/a"}
+function draw(){
+ const p=params(),t=Math.max(0,+$("t").value||0),cyc=Math.max(0,+$("cyc").value||0),lim=+$("lim").value;
+ const mg=M.heldout_residual_quantiles_mm[$("conf").value];
+ $("docv").textContent=p.d.toFixed(2)+" mm";$("feedv").textContent=p.f.toFixed(3);$("limv").textContent=lim.toFixed(2)+" mm";
+ const tc=p.b>0?(lim-mg-p.a)/p.b:Infinity, left=tc-t, w=wear(p,t);
+ $("k1").textContent=fmt(w,3);$("k2").textContent=tc<=0?"0.0":fmt(tc,1);$("k3").textContent=fmt(Math.max(0,left),1);
+ const r=$("rec");r.className="rec";
+ if(tc<=0){r.classList.add("bad");r.innerHTML="<b>Margin is too large for this limit</b>The margin alone reaches the wear limit. Lower the margin or check the inputs.";}
+ else if(left<=0){r.classList.add("bad");r.innerHTML="<b>Change the inserts now</b>Estimated wear plus margin has reached "+lim.toFixed(2)+" mm. Inspect the edges before the next cut.";}
+ else if(left<cyc){r.classList.add("warn");r.innerHTML="<b>Change before the next job</b>Only "+left.toFixed(1)+" min left before the change point, and the next job needs "+cyc.toFixed(1)+" min.";}
+ else{r.innerHTML="<b>OK to continue</b>Plan the change in about "+left.toFixed(1)+" min of cutting ("+tc.toFixed(1)+" min total on this set).";}
+ const fl=[];if(t>M.ranges.time_min[1])fl.push("Cutting time is beyond the longest tool life in the data ("+M.ranges.time_min[1]+" min); the estimate is an extrapolation.");
+ if(p.d!==0.75&&p.d!==1.5||p.f!==0.25&&p.f!==0.5)fl.push("Settings between the tested levels are interpolated, not measured.");
+ $("flag").textContent=fl.join(" ");
+ // chart
+ const W=640,H=320,L=52,R=16,T=14,B=40,xmax=Math.max(10,Math.min(isFinite(tc)?tc*1.6:60,t*1.3+5,150)),ymax=Math.max(lim*1.35,w+mg+0.05);
+ const X=v=>L+(W-L-R)*v/xmax,Y=v=>H-B-(H-T-B)*v/ymax;let s="";
+ for(let i=0;i<=5;i++){const v=ymax*i/5;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f0"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5d6863">${v.toFixed(2)}</text>`;}
+ for(let i=0;i<=5;i++){const v=xmax*i/5;s+=`<text x="${X(v)}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="#5d6863">${v.toFixed(0)}</text>`;}
+ s+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#1d2421">Cutting time on this insert set (min)</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#1d2421">Flank wear VB (mm)</text>`;
+ let up="",lo="";for(let i=0;i<=60;i++){const v=xmax*i/60;up+=`${X(v)},${Y(Math.min(ymax,wear(p,v)+mg))} `;lo=`${X(v)},${Y(wear(p,v))} `+lo;}
+ s+=`<polygon points="${up}${lo}" fill="#1f6f50" opacity=".14"/>`;
+ let ln="";for(let i=0;i<=60;i++){const v=xmax*i/60;ln+=`${X(v)},${Y(wear(p,v))} `;}
+ s+=`<polyline points="${ln}" fill="none" stroke="#1f6f50" stroke-width="2.5"/>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="#a8322d" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(lim)-5}" font-size="11" text-anchor="end" fill="#a8322d">wear limit ${lim.toFixed(2)} mm</text>`;
+ if(isFinite(tc)&&tc>0&&tc<=xmax)s+=`<line x1="${X(tc)}" x2="${X(tc)}" y1="${T}" y2="${H-B}" stroke="#9a5a00" stroke-dasharray="3 3"/><text x="${X(tc)+4}" y="${T+12}" font-size="11" fill="#9a5a00">change point</text>`;
+ if(t<=xmax)s+=`<circle cx="${X(t)}" cy="${Y(w)}" r="5" fill="#1d2421"/><text x="${X(t)+7}" y="${Y(w)+14}" font-size="11" fill="#1d2421">now</text>`;
+ s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="#9aa59f"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#9aa59f"/>`;
+ $("chart").innerHTML=s;
+}
+["mat","doc","feed","t","cyc","lim","conf"].forEach(id=>$(id).addEventListener("input",draw));draw();
+</script></body></html>
